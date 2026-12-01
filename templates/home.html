@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Defense Technology | Technology Solutions</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            DEFENSE TECHNOLOGY
+        </a>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="{% url 'catalog' %}"
+               class="btn btn-outline-light btn-sm">
+                Browse Products
+            </a>
+
+            {% if user.is_authenticated and user.role == 'CUSTOMER' %}
+
+                <a href="{% url 'cart' %}"
+                   class="btn btn-outline-warning btn-sm">
+                    My Cart
+                </a>
+
+                <a href="{% url 'customer_orders' %}"
+                   class="btn btn-outline-info btn-sm">
+                    My Orders
+                </a>
+
+                <a href="{% url 'customer_logout' %}"
+                   class="btn btn-danger btn-sm">
+                    Logout
+                </a>
+
+            {% elif user.is_authenticated and user.role == 'VENDOR' %}
+
+                <a href="{% url 'vendor_products' %}"
+                   class="btn btn-outline-warning btn-sm">
+                    Vendor Dashboard
+                </a>
+
+                <a href="{% url 'vendor_logout' %}"
+                   class="btn btn-danger btn-sm">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'customer_login' %}"
+                   class="btn btn-outline-light btn-sm">
+                    Login
+                </a>
+
+                <a href="{% url 'vendor_login' %}"
+                   class="btn btn-warning btn-sm">
+                    Vendor Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-dark text-white">
+
+    <div class="container py-5">
+
+        <div class="row align-items-center py-5">
+
+            <div class="col-lg-8 mx-auto text-center">
+
+                <span class="badge bg-primary mb-3 px-3 py-2">
+                    TECHNOLOGY SOLUTIONS
+                </span>
+
+                <h1 class="display-3 fw-bold">
+                    Welcome to Defense Technology
+                </h1>
+
+                <p class="lead text-white-50 mt-4">
+                    Your trusted destination for modern technology products,
+                    professional equipment and reliable solutions.
+                </p>
+
+                <p class="text-white-50">
+                    Explore products from trusted vendors through one
+                    convenient order management platform.
+                </p>
+
+                <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+
+                    <a href="{% url 'catalog' %}"
+                       class="btn btn-primary btn-lg px-4">
+                        Explore Products
+                    </a>
+
+                    <a href="{% url 'vendor_register' %}"
+                       class="btn btn-outline-light btn-lg px-4">
+                        Become a Vendor
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Platform Features -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            What We Offer
+        </h2>
+
+        <p class="text-muted">
+            A convenient platform for customers and technology vendors.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5 class="fw-bold">
+                        Quality Products
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Explore technology products across different
+                        categories and brands.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5 class="fw-bold">
+                        Multiple Vendors
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Connect with independent vendors and discover
+                        their available products.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5 class="fw-bold">
+                        Easy Order Management
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Purchase products, manage orders and
+                        track order progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Account Section -->
+<section class="bg-white py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Get Started
+            </h2>
+
+            <p class="text-muted">
+                Choose your role to access the platform.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Customer -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <h4 class="fw-bold">
+                            Customer
+                        </h4>
+
+                        <p class="text-muted my-3">
+                            Browse products, manage your shopping cart
+                            and track your purchases.
+                        </p>
+
+                        <a href="{% url 'customer_login' %}"
+                           class="btn btn-success w-100 mb-2">
+                            Customer Login
+                        </a>
+
+                        <a href="{% url 'customer_register' %}"
+                           class="btn btn-outline-success w-100">
+                            Create Account
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Vendor -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <h4 class="fw-bold">
+                            Vendor
+                        </h4>
+
+                        <p class="text-muted my-3">
+                            Manage your products, receive orders
+                            and update order progress.
+                        </p>
+
+                        <a href="{% url 'vendor_login' %}"
+                           class="btn btn-warning w-100 mb-2">
+                            Vendor Login
+                        </a>
+
+                        <a href="{% url 'vendor_register' %}"
+                           class="btn btn-outline-warning w-100">
+                            Become a Vendor
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Administrator -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <h4 class="fw-bold">
+                            Administrator
+                        </h4>
+
+                        <p class="text-muted my-3">
+                            Approve vendors, manage users and products,
+                            and monitor customer orders.
+                        </p>
+
+                        <a href="/admin/"
+                           class="btn btn-dark w-100">
+                            Admin Login
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Call to Action -->
+<section class="bg-primary text-white text-center py-5">
+
+    <div class="container">
+
+        <h2 class="fw-bold">
+            Find the Technology You Need
+        </h2>
+
+        <p class="mb-4">
+            Explore our available products and start shopping today.
+        </p>
+
+        <a href="{% url 'catalog' %}"
+           class="btn btn-light btn-lg">
+            Browse All Products
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4">
+
+    <div class="container">
+
+        <h5 class="fw-bold">
+            DEFENSE TECHNOLOGY
+        </h5>
+
+        <p class="text-white-50 mb-2">
+            Technology Solutions & Order Management Platform
+        </p>
+
+        <hr class="border-secondary">
+
+        <small class="text-white-50">
+            © 2026 Defense Technology. All Rights Reserved.
+        </small>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
